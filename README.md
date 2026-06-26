@@ -1,4 +1,4 @@
-# 🚀 Modular NLP Text Classification Suite
+# Modular NLP Text Classification Suite
 
 A production-style **Natural Language Processing (NLP)** project that performs **IMDb Movie Review Sentiment Analysis** using traditional Machine Learning algorithms. The repository follows a modular architecture with separate pipelines for preprocessing, feature engineering, model training, evaluation, visualization, and prediction.
 
