@@ -1,217 +1,346 @@
-# 🧠 NLP Text Classification Suite
+# 🚀 Modular NLP Text Classification Suite
 
-A Machine Learning-based Natural Language Processing (NLP) project that performs **IMDb Movie Review Sentiment Analysis** and **News Article Classification** using text preprocessing, TF-IDF vectorization, and multiple machine learning algorithms. The project demonstrates how traditional NLP techniques can effectively solve binary and multi-class text classification problems.
+A production-style **Natural Language Processing (NLP)** project that performs **IMDb Movie Review Sentiment Analysis** using traditional Machine Learning algorithms. The repository follows a modular architecture with separate pipelines for preprocessing, feature engineering, model training, evaluation, visualization, and prediction.
 
+---
 
-##  Overview
+# Overview
 
-This project consists of two NLP applications:
+This repository demonstrates an end-to-end NLP workflow for solving text classification problems using machine learning.
 
-###  IMDb Movie Review Sentiment Analysis
-Predicts whether a movie review expresses a **Positive** or **Negative** sentiment based on its textual content.
+## IMDb Movie Review Sentiment Analysis
 
-###  News Article Classification
-Automatically categorizes news articles into predefined categories such as Business, Sports, Politics, Technology, Entertainment, Travel, and more.
+Predicts whether a movie review expresses **Positive** or **Negative** sentiment.
 
-The project applies text preprocessing, feature extraction, and machine learning models to build accurate classification systems.
+# Features
 
+* Modular project architecture
+* Automated text preprocessing pipeline
+* TF-IDF feature extraction
+* Multiple Machine Learning models
+* Automatic model comparison
+* Automatic best model selection
+* Model persistence using Joblib
+* Automated evaluation metrics
+* Confusion Matrix generation
+* Performance visualization
+* Interactive prediction pipeline
+* Batch prediction support
+* Reproducible configuration
 
-##  Problem Statement
+---
 
-Text data is generated in massive volumes every day, making manual analysis time-consuming and inefficient. This project aims to develop intelligent machine learning models capable of automatically classifying textual data.
+# Project Structure
 
-The objectives are:
+```text
+Sentiment-Analysis-News-Article-Classification/
+│
+├── assets/
+│   ├── accuracy_comparison.png
+│   ├── precision_recall_f1.png
+│   └── logistic_regression_confusion_matrix.png
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── models/
+│   ├── classifiers/
+│   └── vectorizers/
+│
+├── notebooks/
+│
+├── outputs/
+│   ├── figures/
+│   ├── metrics/
+│   └── predictions/
+│
+├── reports/
+│
+├── src/
+│   ├── config.py
+│   ├── preprocessing.py
+│   ├── feature_engineering.py
+│   ├── train.py
+│   ├── evaluate.py
+│   ├── visualization.py
+│   ├── predict.py
+│   ├── utils.py
+│   └── __init__.py
+│
+├── main.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-- Predict the sentiment of IMDb movie reviews.
-- Automatically classify news articles into predefined categories.
-- Compare the performance of different machine learning algorithms.
-- Evaluate models using standard classification metrics.
+---
 
+# Dataset
 
-##  Features
+## IMDb Movie Reviews
 
-- Text preprocessing and cleaning
-- Tokenization and Lemmatization
-- Stopword removal
-- TF-IDF Vectorization
-- Feature Engineering
-- Multiple Machine Learning Algorithms
-- Performance Comparison
-- Confusion Matrix Visualization
-- Accuracy, Precision, Recall and F1-Score Evaluation
+* 50,000 movie reviews
+* Balanced dataset
+* Binary classification
+* Labels:
 
+  * Positive
+  * Negative
 
-##  Technologies Used
+---
 
-- Python
-- Pandas
-- NumPy
-- Scikit-Learn
-- NLTK
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
+# Project Workflow
 
-
-##  Dataset
-
-### IMDb Movie Reviews
-- 50,000 movie reviews
-- Balanced dataset
-- Positive and Negative sentiment labels
-
-### News Articles Dataset
-Contains multiple news categories including:
-
-- Business
-- Entertainment
-- Food & Drink
-- Parenting
-- Politics
-- Sports
-- Style & Beauty
-- Travel
-- Wellness
-- World News
-
-
-##  Project Workflow
-
-
-Dataset
-   │
-   ▼
+```text
+Raw Dataset
+      │
+      ▼
 Text Preprocessing
-   │
-   ▼
-Feature Extraction (TF-IDF)
-   │
-   ▼
+      │
+      ▼
+Feature Engineering (TF-IDF)
+      │
+      ▼
 Model Training
-   │
-   ▼
+      │
+      ▼
 Model Evaluation
-   │
-   ▼
+      │
+      ▼
+Performance Comparison
+      │
+      ▼
+Visualization
+      │
+      ▼
 Prediction
+```
 
+---
 
+# Text Preprocessing
 
-##  Text Preprocessing
+The preprocessing pipeline includes:
 
-The following preprocessing techniques were applied:
+* HTML tag removal
+* URL removal
+* Number removal
+* Lowercase conversion
+* Punctuation removal
+* Special character removal
+* Extra whitespace removal
+* Tokenization
+* Stopword removal
+* Lemmatization
+* Stemming
 
-- HTML Tag Removal
-- Lowercase Conversion
-- Removal of Punctuation
-- Removal of Special Characters
-- Tokenization
-- Stopword Removal
-- Lemmatization
-- Stemming
+---
 
+# Feature Engineering
 
-##  Feature Engineering
+The cleaned text is transformed into numerical features using:
 
-Text was converted into numerical features using:
+* TF-IDF Vectorization
+* Configurable Maximum Features
+* Saved Vectorizer for inference
 
-- TF-IDF Vectorization
-- Review Length
-- Word Count
-- Average Word Length
+---
 
-These features improve the learning capability of machine learning models.
+# Machine Learning Models
 
+The project trains and compares the following algorithms:
 
-##  Machine Learning Models
+* Logistic Regression
+* Naive Bayes
+* Linear Support Vector Machine (SVM)
+* Random Forest
+* Decision Tree
 
-### IMDb Sentiment Analysis
+The best-performing model is automatically selected and saved for future predictions.
 
-- Logistic Regression
-- Naive Bayes
-- Support Vector Machine (SVM)
-- Random Forest
+---
 
-### News Article Classification
+# Model Performance
 
-- Logistic Regression
-- Naive Bayes
-- Support Vector Machine (SVM)
+The models were evaluated using Accuracy, Precision, Recall, and F1-Score.
 
+| Rank | Model                         |  Accuracy  |  Precision |   Recall   |  F1-Score  |
+| ---- | ----------------------------- | :--------: | :--------: | :--------: | :--------: |
+| 1 | **Logistic Regression**       | **88.60%** | **88.62%** | **88.60%** | **88.60%** |
+| 2 | Linear Support Vector Machine |   87.78%   |   87.79%   |   87.78%   |   87.78%   |
+| 3 | Naive Bayes                   |   85.24%   |   85.25%   |   85.24%   |   85.24%   |
+| 4    | Random Forest                 |   85.18%   |   85.19%   |   85.18%   |   85.18%   |
+| 5    | Decision Tree                 |   72.25%   |   72.25%   |   72.25%   |   72.25%   |
 
-##  IMDb Sentiment Analysis Results
+### Best Performing Model
 
-| Model | Accuracy |
-|---------|----------|
-| Logistic Regression | 54.67% |
-| Naive Bayes | 82.92% |
-| Support Vector Machine | 49.37% |
-| **Random Forest** | **84.10%** |
+**Logistic Regression** achieved the highest overall performance with an **Accuracy of 88.60%**, making it the best-performing model for IMDb Movie Review Sentiment Analysis.
 
-**Best Model:** Random Forest
+---
 
+# Evaluation Metrics
 
-##  News Article Classification Results
+Each model is evaluated using:
 
-| Model | Accuracy |
-|---------|----------|
-| Logistic Regression | 79.86% |
-| Naive Bayes | 78.29% |
-| **Support Vector Machine** | **80.70%** |
+* Accuracy
+* Precision
+* Recall
+* F1 Score
+* Confusion Matrix
+* Classification Report
 
-**Best Model:** Support Vector Machine (SVM)
+The evaluation results are automatically exported to:
 
+```text
+outputs/
+└── metrics/
+    └── model_metrics.csv
+```
 
-##  Evaluation Metrics
+---
 
-Models were evaluated using:
+# Performance Visualizations
 
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- ROC-AUC
-- Confusion Matrix
+The evaluation pipeline automatically generates the following visualizations.
 
+## Accuracy Comparison
 
-##  Key Insights
+![Accuracy Comparison](assets/accuracy_comparison.png)
 
-### IMDb Sentiment Analysis
+---
 
-- Random Forest achieved the highest accuracy.
-- Naive Bayes performed exceptionally well for sentiment classification.
-- TF-IDF significantly improved classification performance.
-- Additional textual features further enhanced prediction accuracy.
+## Precision, Recall & F1-Score Comparison
 
-### News Article Classification
+![Precision Recall F1](assets/precision_recall_f1.png)
 
-- Support Vector Machine achieved the best overall performance.
-- Logistic Regression delivered competitive results.
-- TF-IDF effectively represented textual information for multi-class classification.
+---
 
+## Confusion Matrix (Best Model – Logistic Regression)
 
-##  Learning Outcomes
+![Confusion Matrix](assets/logistic_regression_confusion_matrix.png)
 
-This project provided hands-on experience in:
+---
 
-- Natural Language Processing
-- Text Cleaning
-- Feature Engineering
-- TF-IDF Vectorization
-- Machine Learning Classification
-- Model Evaluation
-- Data Visualization
-- Multi-class Text Classification
+# Prediction Pipeline
 
+The prediction module supports:
 
-##  Author
+* Single review prediction
+* Batch prediction
+* Automatic preprocessing
+* TF-IDF transformation
+* Prediction using the best saved model
+
+Generated predictions are stored in:
+
+```text
+outputs/
+└── predictions/
+```
+
+---
+
+# Technologies Used
+
+* Python
+* Pandas
+* NumPy
+* Scikit-learn
+* NLTK
+* BeautifulSoup4
+* Matplotlib
+* Joblib
+
+---
+
+# Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/<your-username>/<repository-name>.git
+cd <repository-name>
+```
+
+Install all dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+#  Running the Project
+
+Train the models:
+
+```bash
+python -m src.train
+```
+
+Evaluate all models:
+
+```bash
+python -m src.evaluate
+```
+
+Run the prediction module:
+
+```bash
+python -m src.predict
+```
+
+Or execute the complete project pipeline:
+
+```bash
+python main.py
+```
+
+---
+
+# Generated Outputs
+
+After execution, the project automatically creates:
+
+```text
+models/
+├── classifiers/
+├── vectorizers/
+
+outputs/
+├── figures/
+├── metrics/
+└── predictions/
+```
+
+---
+
+# Learning Outcomes
+
+This project demonstrates practical experience in:
+
+* Natural Language Processing (NLP)
+* Text Cleaning & Preprocessing
+* Feature Engineering
+* TF-IDF Vectorization
+* Machine Learning Classification
+* Model Evaluation
+* Performance Visualization
+* Model Persistence
+* Modular Python Development
+* End-to-End Machine Learning Pipeline Design
+
+---
+
+# Author
 
 **Jaenith Prathik**
 
-Artificial Intelligence & Data Science Student
+B.Tech – Artificial Intelligence & Data Science
 
+---
 
-
-##  License
+# License
 
 This project is intended for educational and academic purposes.
